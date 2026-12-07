@@ -3,63 +3,72 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Agegnehu P2P Tunnel — Zero-Server Unlimited File & Message Bridge</title>
-  <meta name="description" content="Transfer unlimited-size files and instant encrypted messages peer-to-peer directly between devices worldwide with zero server storage. Built by Agegnehu Tech." />
+  <title>Agegnehu P2P Tunnel Pro — Zero-Server File, Screen & Video Bridge</title>
+  <meta name="description" content="Transfer unlimited multi-files, share live screen & camera video, and send PIN-locked encrypted messages peer-to-peer worldwide with zero server storage. Engineered by Agegnehu Tech." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://agegnehutech.com.et" />
-  <meta property="og:title" content="Agegnehu P2P Tunnel — Unlimited Peer-to-Peer Transfer" />
-  <meta property="og:description" content="Send 10GB+ files directly device-to-device without cloud uploads, accounts, or size limits." />
+  <meta property="og:title" content="Agegnehu P2P Tunnel Pro — Unlimited P2P File, Screen & Video" />
+  <meta property="og:description" content="Direct device-to-device 10GB+ multi-file transfer, QR connect, live screen share, and encrypted chat with zero cloud storage." />
   <meta property="og:type" content="website" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "Agegnehu P2P Tunnel",
+    "name": "Agegnehu P2P Tunnel Pro",
     "url": "https://agegnehutech.com.et",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Any",
     "author": { "@type": "Organization", "name": "Agegnehu Tech", "url": "https://agegnehutech.com.et" },
-    "description": "Zero-server WebRTC peer-to-peer unlimited file transfer and encrypted messaging bridge."
+    "description": "Zero-server WebRTC peer-to-peer unlimited multi-file transfer, live screen/video share, QR instant connect, and PIN-protected encrypted chat."
   }
   </script>
-  <script src="https://unpkg.com"></script>
+      <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  
   <style>
-    :root { --bg:#070b12; --card:#0f1624; --border:#1e293b; --accent:#10b981; --accent2:#38bdf8; --text:#f1f5f9; --muted:#94a3b8; }
+    :root { --bg:#060a11; --card:#0d1422; --border:#1e293b; --accent:#10b981; --accent2:#38bdf8; --warn:#f59e0b; --danger:#ef4444; --text:#f1f5f9; --muted:#94a3b8; }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
-    header { border-bottom:1px solid var(--border); padding:14px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:#090e17; }
-    .brand { font-weight:800; font-size:1.1rem; display:flex; align-items:center; gap:8px; color:#fff; text-decoration:none; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    header { border-bottom:1px solid var(--border); padding:14px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:#090e18; position:sticky; top:0; z-index:20; }
+    .brand { font-weight:800; font-size:1.05rem; display:flex; align-items:center; gap:8px; color:#fff; text-decoration:none; }
     .badge { background:rgba(16,185,129,.15); color:var(--accent); border:1px solid rgba(16,185,129,.35); font-size:11px; padding:2px 8px; border-radius:999px; }
     nav a { color:var(--muted); text-decoration:none; font-size:13px; margin-left:14px; }
     nav a:hover { color:#fff; }
-    main { max-width:860px; margin:24px auto; padding:0 16px; }
-    .hero { text-align:center; margin-bottom:24px; }
-    .hero h1 { font-size:1.75rem; margin:0 0 8px; }
-    .hero p { color:var(--muted); margin:0 auto; max-width:640px; font-size:0.95rem; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px; }
-    .card h2 { margin:0 0 12px; font-size:1.05rem; color:var(--accent2); }
-    .id-box { display:flex; gap:8px; margin-bottom:12px; }
-    input[type="text"] { width:100%; background:#070b12; border:1px solid var(--border); color:#fff; padding:10px 12px; border-radius:10px; font-size:14px; }
-    button { background:var(--accent); color:#04130d; font-weight:700; border:none; padding:10px 16px; border-radius:10px; cursor:pointer; font-size:14px; white-space:nowrap; }
+    main { max-width:940px; margin:20px auto; padding:0 16px; }
+    .hero { text-align:center; margin-bottom:20px; }
+    .hero h1 { font-size:1.65rem; margin:0 0 6px; }
+    .hero p { color:var(--muted); margin:0 auto; max-width:680px; font-size:0.92rem; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(310px,1fr)); gap:16px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px; }
+    .card h2 { margin:0 0 10px; font-size:1rem; color:var(--accent2); display:flex; justify-content:space-between; align-items:center; }
+    .row { display:flex; gap:8px; margin-bottom:10px; }
+    input[type="text"], input[type="password"] { width:100%; background:#060a11; border:1px solid var(--border); color:#fff; padding:9px 12px; border-radius:10px; font-size:13.5px; }
+    button { background:var(--accent); color:#04130d; font-weight:700; border:none; padding:9px 14px; border-radius:10px; cursor:pointer; font-size:13.5px; white-space:nowrap; }
     button.secondary { background:#1e293b; color:#fff; }
-    button:disabled { opacity:0.5; cursor:not-allowed; }
-    .status { font-size:13px; padding:8px 12px; border-radius:8px; background:#070b12; border:1px solid var(--border); margin-top:10px; color:var(--muted); }
-    .status.ok { border-color:rgba(16,185,129,.4); color:var(--accent); }
-    .drop { border:2px dashed #283548; border-radius:12px; padding:22px; text-align:center; cursor:pointer; margin:12px 0; }
+    button.blue { background:var(--accent2); color:#04121d; }
+    button.danger { background:var(--danger); color:#fff; }
+    .status { font-size:12.5px; padding:8px 12px; border-radius:8px; background:#060a11; border:1px solid var(--border); margin-top:8px; color:var(--muted); }
+    .status.ok { border-color:rgba(16,185,129,.45); color:var(--accent); }
+    .status.warn { border-color:rgba(245,158,11,.45); color:var(--warn); }
+    .qr-wrap { display:flex; align-items:center; gap:14px; background:#060a11; border:1px solid var(--border); padding:10px; border-radius:12px; margin-top:10px; }
+    #qrcode { background:#fff; padding:6px; border-radius:8px; line-height:0; }
+    .drop { border:2px dashed #283548; border-radius:12px; padding:18px; text-align:center; cursor:pointer; margin:10px 0; }
     .drop:hover { border-color:var(--accent); }
-    progress { width:100%; height:10px; border-radius:99px; overflow:hidden; margin-top:8px; }
-    .chat-log { height:150px; overflow-y:auto; background:#070b12; border:1px solid var(--border); border-radius:10px; padding:10px; font-size:13px; margin-bottom:10px; }
+    progress { width:100%; height:10px; border-radius:99px; overflow:hidden; margin:8px 0; }
+    .metrics { display:flex; justify-content:space-between; font-size:12px; color:var(--accent2); font-weight:600; }
+    .queue-list { max-height:95px; overflow-y:auto; font-size:12px; color:var(--muted); margin-top:8px; }
+    video { width:100%; border-radius:12px; background:#000; border:1px solid var(--border); max-height:240px; object-fit:contain; }
+    .chat-log { height:140px; overflow-y:auto; background:#060a11; border:1px solid var(--border); border-radius:10px; padding:10px; font-size:13px; margin-bottom:10px; }
     .msg { margin-bottom:6px; }
     .msg b { color:var(--accent2); }
-    footer { max-width:860px; margin:40px auto 24px; padding:18px 16px 0; border-top:1px solid var(--border); text-align:center; font-size:12px; color:var(--muted); }
-    .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,.75); padding:20px; z-index:50; overflow-y:auto; }
+    footer { max-width:940px; margin:36px auto 24px; padding:16px 16px 0; border-top:1px solid var(--border); text-align:center; font-size:12px; color:var(--muted); }
+    .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,.78); padding:20px; z-index:50; overflow-y:auto; }
     .modal-box { max-width:640px; margin:40px auto; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; }
   </style>
 </head>
 <body>
   <header>
-    <a class="brand" href="/">⚡ Agegnehu P2P Tunnel <span class="badge">ZERO-SERVER • UNLIMITED</span></a>
+    <a class="brand" href="/">⚡ Agegnehu P2P Tunnel <span class="badge">PRO • ZERO-SERVER</span></a>
     <nav>
       <a href="#about" onclick="openDoc('about')">About</a>
       <a href="#privacy" onclick="openDoc('privacy')">Privacy</a>
@@ -71,49 +80,87 @@
 
   <main>
     <section class="hero">
-      <h1>Direct Device-to-Device File & Message Tunnel</h1>
-      <p>Send 10GB+ videos, project folders, or encrypted messages directly between phones and computers worldwide—no cloud uploads, no accounts, and 50% less mobile data.</p>
+      <h1>Unlimited P2P Multi-File, Screen & Video Tunnel</h1>
+      <p>Stream 10GB+ folders, share your live screen or camera, and chat end-to-end with PIN protection—zero cloud uploads, no accounts, 50% less mobile data.</p>
     </section>
 
     <div class="grid">
+      <!-- 1. CONNECTION & QR + PIN -->
       <div class="card">
-        <h2>1. Your Tunnel ID & Direct Link</h2>
-        <div class="id-box">
+        <h2>1. Tunnel ID, QR & Secret PIN</h2>
+        <div class="row">
           <input type="text" id="myId" readonly value="Generating ID..." />
           <button class="secondary" onclick="copyInvite()">Copy Link</button>
         </div>
-        <h2 style="margin-top:16px;">2. Connect to Partner ID</h2>
-        <div class="id-box">
-          <input type="text" id="remoteId" placeholder="Paste partner Tunnel ID..." />
+        <div class="row">
+          <input type="password" id="roomPin" placeholder="Optional Secret Room PIN (e.g. 1234)" />
+        </div>
+        <div class="row">
+          <input type="text" id="remoteId" placeholder="Paste Partner Tunnel ID..." />
           <button onclick="connectPeer()">Connect</button>
         </div>
         <div id="connStatus" class="status">Initializing WebRTC peer node...</div>
+        <div class="qr-wrap">
+          <div id="qrcode"></div>
+          <div style="font-size:12px;color:var(--muted);">
+            <strong style="color:#fff;">Instant QR Connect</strong><br/>
+            Scan with partner's phone camera to open the direct encrypted tunnel automatically.
+          </div>
+        </div>
       </div>
 
+      <!-- 2. MULTI-FILE & LIVE SPEED -->
       <div class="card">
-        <h2>3. Unlimited P2P File Transfer</h2>
+        <h2>2. Multi-File Queue & Live Speed</h2>
         <div class="drop" onclick="document.getElementById('fileInput').click()">
-          <strong>Tap to Select Any File (No Size Limit)</strong><br/>
-          <span style="font-size:12px;color:var(--muted);">Streams directly in 64KB encrypted chunks</span>
-          <input type="file" id="fileInput" style="display:none" onchange="sendFile(this.files[0])" />
+          <strong>Tap to Select Files or Multiple Items</strong><br/>
+          <span style="font-size:12px;color:var(--muted);">Unlimited size • 64KB direct WebRTC chunks</span>
+          <input type="file" id="fileInput" multiple style="display:none" onchange="enqueueFiles(this.files)" />
         </div>
         <div id="transferInfo" style="font-size:13px;color:var(--muted);">Waiting for active connection...</div>
         <progress id="prog" value="0" max="100"></progress>
+        <div class="metrics">
+          <span id="speedStat">Speed: 0.00 MB/s</span>
+          <span id="etaStat">ETA: --</span>
+        </div>
+        <div id="queueList" class="queue-list"></div>
       </div>
     </div>
 
+    <!-- 3. LIVE SCREEN & CAMERA SHARE -->
     <div class="card" style="margin-top:16px;">
-      <h2>4. Direct Encrypted P2P Chat (Zero Server Logs)</h2>
+      <h2>
+        <span>3. Live Screen & Camera Video Bridge</span>
+        <span style="display:flex;gap:8px;">
+          <button class="blue" onclick="startMedia('screen')">Share Screen</button>
+          <button class="secondary" onclick="startMedia('camera')">Camera Call</button>
+          <button class="danger" onclick="stopMedia()">Stop</button>
+        </span>
+      </h2>
+      <div class="grid" style="margin-top:10px;">
+        <div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:4px;">Remote Partner Stream</div>
+          <video id="remoteVideo" autoplay playsinline></video>
+        </div>
+        <div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:4px;">Your Local Preview</div>
+          <video id="localVideo" autoplay muted playsinline></video>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. ENCRYPTED P2P CHAT -->
+    <div class="card" style="margin-top:16px;">
+      <h2>4. PIN-Verified Encrypted P2P Chat</h2>
       <div id="chatLog" class="chat-log"></div>
-      <div class="id-box" style="margin:0;">
-        <input type="text" id="chatInput" placeholder="Type direct message..." onkeydown="if(event.key==='Enter')sendChat()" />
+      <div class="row" style="margin:0;">
+        <input type="text" id="chatInput" placeholder="Type direct encrypted message..." onkeydown="if(event.key==='Enter')sendChat()" />
         <button onclick="sendChat()">Send</button>
       </div>
     </div>
   </main>
-
   <footer>
-    © <script>document.write(new Date().getFullYear())</script> <strong>Agegnehu Tech</strong> (agegnehutech.com.et) • Independent Partner App in Agegnehu Ecosystem • Zero-Server WebRTC Architecture.
+    © <script>document.write(new Date().getFullYear())</script> <strong>Agegnehu Shibiru (Agegnehu Tech)</strong> • All Rights Reserved • agegnehutech.com.et • Zero-Server WebRTC Architecture.
   </footer>
 
   <div id="docModal" class="modal" onclick="if(event.target===this)this.style.display='none'">
@@ -130,14 +177,22 @@
     const shortId = "ag-" + Math.random().toString(36).substring(2, 8);
     const peer = new Peer(shortId);
     let conn = null;
+    let verified = false;
+    let localStream = null;
+    let fileQueue = [];
+    let sending = false;
     let incomingMeta = null;
     let incomingBuffers = [];
     let receivedBytes = 0;
+    let transferStart = 0;
 
     const statusEl = document.getElementById("connStatus");
     const chatLog = document.getElementById("chatLog");
     const prog = document.getElementById("prog");
     const transferInfo = document.getElementById("transferInfo");
+    const speedStat = document.getElementById("speedStat");
+    const etaStat = document.getElementById("etaStat");
+    const queueList = document.getElementById("queueList");
 
     function logMsg(sender, text) {
       const div = document.createElement("div");
@@ -147,9 +202,20 @@
       chatLog.scrollTop = chatLog.scrollHeight;
     }
 
+    function updateMetrics(doneBytes, totalBytes) {
+      const elapsed = Math.max(0.1, (Date.now() - transferStart) / 1000);
+      const bps = doneBytes / elapsed;
+      const mbps = (bps / 1048576).toFixed(2);
+      const remSec = bps > 0 ? Math.ceil((totalBytes - doneBytes) / bps) : 0;
+      speedStat.textContent = `Speed: ${mbps} MB/s`;
+      etaStat.textContent = doneBytes >= totalBytes ? "ETA: Done" : `ETA: ${remSec}s`;
+    }
+
     peer.on("open", (id) => {
       document.getElementById("myId").value = id;
-      statusEl.textContent = "Ready! Share your link or enter a partner ID.";
+      const inviteUrl = `${location.origin}${location.pathname}#${id}`;
+      new QRCode(document.getElementById("qrcode"), { text: inviteUrl, width: 88, height: 88 });
+      statusEl.textContent = "Ready! Scan QR, copy link, or enter a partner ID.";
       const hashId = location.hash.replace("#", "").trim();
       if (hashId && hashId !== id) {
         document.getElementById("remoteId").value = hashId;
@@ -157,8 +223,13 @@
       }
     });
 
-    peer.on("connection", (c) => {
-      setupConnection(c);
+    peer.on("connection", (c) => setupConnection(c, true));
+
+    peer.on("call", (call) => {
+      call.answer(localStream || undefined);
+      call.on("stream", (remoteStream) => {
+        document.getElementById("remoteVideo").srcObject = remoteStream;
+      });
     });
 
     function connectPeer() {
@@ -166,22 +237,175 @@
       if (!target) return;
       statusEl.textContent = "Connecting directly to " + target + "...";
       const c = peer.connect(target, { reliable: true });
-      setupConnection(c);
+      setupConnection(c, false);
     }
 
-    function setupConnection(c) {
+    function setupConnection(c, isHost) {
       conn = c;
+      verified = false;
       conn.on("open", () => {
-        statusEl.className = "status ok";
-        statusEl.textContent = "Connected P2P with " + conn.peer + " (Encrypted Direct Tunnel)";
-        transferInfo.textContent = "Tunnel open! Select any file to stream directly.";
+        const myPin = document.getElementById("roomPin").value.trim();
+        if (!isHost) {
+          conn.send({ type: "pin-check", pin: myPin });
+        } else if (!myPin) {
+          verified = true;
+          conn.send({ type: "pin-ok" });
+          markConnected();
+        } else {
+          statusEl.className = "status warn";
+          statusEl.textContent = "Verifying partner Secret Room PIN...";
+        }
       });
+
       conn.on("data", (data) => {
+        if (data && data.type === "pin-check") {
+          const hostPin = document.getElementById("roomPin").value.trim();
+          if (!hostPin || hostPin === data.pin) {
+            verified = true;
+            conn.send({ type: "pin-ok" });
+            markConnected();
+          } else {
+            conn.send({ type: "pin-fail" });
+            statusEl.className = "status warn";
+            statusEl.textContent = "Blocked connection with invalid PIN.";
+            setTimeout(() => conn.close(), 300);
+          }
+          return;
+        }
+        if (data && data.type === "pin-ok") {
+          verified = true;
+          markConnected();
+          return;
+        }
+        if (data && data.type === "pin-fail") {
+          statusEl.className = "status warn";
+          statusEl.textContent = "Wrong Secret Room PIN! Enter the host PIN and reconnect.";
+          return;
+        }
+        if (!verified) return;
+
         if (data && data.type === "chat") {
           logMsg("Partner", data.text);
         } else if (data && data.type === "file-meta") {
           incomingMeta = data;
           incomingBuffers = [];
           receivedBytes = 0;
+          transferStart = Date.now();
           transferInfo.textContent = `Receiving ${data.name} (${(data.size / 1048576).toFixed(2)} MB)...`;
-  
+        } else if (data instanceof ArrayBuffer || ArrayBuffer.isView(data)) {
+          incomingBuffers.push(data);
+          receivedBytes += data.byteLength;
+          if (incomingMeta) {
+            prog.value = Math.min(100, Math.round((receivedBytes / incomingMeta.size) * 100));
+            updateMetrics(receivedBytes, incomingMeta.size);
+            if (receivedBytes >= incomingMeta.size) {
+              const blob = new Blob(incomingBuffers, { type: incomingMeta.mime || "application/octet-stream" });
+              const a = document.createElement("a");
+              a.href = URL.createObjectURL(blob);
+              a.download = incomingMeta.name;
+              a.click();
+              transferInfo.textContent = `Saved: ${incomingMeta.name}`;
+              incomingMeta = null;
+            }
+          }
+        }
+      });
+    }
+
+    function markConnected() {
+      statusEl.className = "status ok";
+      statusEl.textContent = "Connected P2P with " + conn.peer + " (PIN-Verified Encrypted Tunnel)";
+      transferInfo.textContent = "Tunnel open! Select multiple files or start screen/video share.";
+      processQueue();
+    }
+
+    function sendChat() {
+      const inp = document.getElementById("chatInput");
+      const text = inp.value.trim();
+      if (!text || !conn || !conn.open || !verified) return;
+      conn.send({ type: "chat", text });
+      logMsg("You", text);
+      inp.value = "";
+    }
+
+    function enqueueFiles(files) {
+      for (const f of files) fileQueue.push(f);
+      renderQueue();
+      processQueue();
+    }
+
+    function renderQueue() {
+      queueList.innerHTML = fileQueue.length
+        ? "Queue: " + fileQueue.map((f, i) => `${i + 1}. ${f.name}`).join(" • ")
+        : "";
+    }
+
+    async function processQueue() {
+      if (sending || !fileQueue.length || !conn || !conn.open || !verified) return;
+      sending = true;
+      while (fileQueue.length) {
+        const file = fileQueue.shift();
+        renderQueue();
+        await sendSingleFile(file);
+      }
+      sending = false;
+    }
+
+    async function sendSingleFile(file) {
+      conn.send({ type: "file-meta", name: file.name, size: file.size, mime: file.type });
+      const chunkSize = 65536;
+      let offset = 0;
+      transferStart = Date.now();
+      transferInfo.textContent = `Sending ${file.name} (${(file.size / 1048576).toFixed(2)} MB)...`;
+      while (offset < file.size) {
+        const slice = file.slice(offset, offset + chunkSize);
+        const buf = await slice.arrayBuffer();
+        conn.send(buf);
+        offset += buf.byteLength;
+        prog.value = Math.min(100, Math.round((offset / file.size) * 100));
+        updateMetrics(offset, file.size);
+        if (conn.dataChannel && conn.dataChannel.bufferedAmount > 4 * 1024 * 1024) {
+          await new Promise((r) => setTimeout(r, 25));
+        }
+      }
+      transferInfo.textContent = `Completed: ${file.name} sent directly P2P!`;
+    }
+
+    async function startMedia(mode) {
+      if (!conn || !conn.open || !verified) {
+        alert("Connect with a partner first before sharing screen or camera.");
+        return;
+      }
+      try {
+        localStream = mode === "screen"
+          ? await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true })
+          : await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+        document.getElementById("localVideo").srcObject = localStream;
+        const call = peer.call(conn.peer, localStream);
+        call.on("stream", (remoteStream) => {
+          document.getElementById("remoteVideo").srcObject = remoteStream;
+        });
+      } catch (err) {
+        alert("Media permission denied or unsupported on this browser.");
+      }
+    }
+
+    function stopMedia() {
+      if (localStream) {
+        localStream.getTracks().forEach((t) => t.stop());
+        localStream = null;
+        document.getElementById("localVideo").srcObject = null;
+      }
+    }
+
+    function copyInvite() {
+      const id = document.getElementById("myId").value;
+      const link = `${location.origin}${location.pathname}#${id}`;
+      navigator.clipboard.writeText(link);
+      statusEl.textContent = "Invite link copied! Share it or let your partner scan the QR code.";
+    }
+
+    const DOCS = {
+      about: ["About Agegnehu P2P Tunnel Pro", "<p><strong>Agegnehu P2P Tunnel Pro</strong> is engineered by <strong>Agegnehu Shibiru (Agegnehu Tech)</strong> to enable unlimited multi-file transfers, live screen/camera video calls, QR instant pairing, and PIN-protected encrypted chat over WebRTC with zero server storage.</p>"],
+      privacy: ["Privacy Policy", "<p>We store <strong>zero files, zero video streams, and zero messages</strong> on any server. All data travels directly between connected browsers using WebRTC DTLS encryption.</p>"],
+    
