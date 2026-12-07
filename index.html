@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agegnehu P2P Tunnel — Zero-Server Unlimited File & Message Bridge</title>
+  <meta name="description" content="Transfer unlimited-size files and instant encrypted messages peer-to-peer directly between devices worldwide with zero server storage. Built by Agegnehu Tech." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://agegnehutech.com.et" />
+  <meta property="og:title" content="Agegnehu P2P Tunnel — Unlimited Peer-to-Peer Transfer" />
+  <meta property="og:description" content="Send 10GB+ files directly device-to-device without cloud uploads, accounts, or size limits." />
+  <meta property="og:type" content="website" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Agegnehu P2P Tunnel",
+    "url": "https://agegnehutech.com.et",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "author": { "@type": "Organization", "name": "Agegnehu Tech", "url": "https://agegnehutech.com.et" },
+    "description": "Zero-server WebRTC peer-to-peer unlimited file transfer and encrypted messaging bridge."
+  }
+  </script>
+  <script src="https://unpkg.com"></script>
+  <style>
+    :root { --bg:#070b12; --card:#0f1624; --border:#1e293b; --accent:#10b981; --accent2:#38bdf8; --text:#f1f5f9; --muted:#94a3b8; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    header { border-bottom:1px solid var(--border); padding:14px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:#090e17; }
+    .brand { font-weight:800; font-size:1.1rem; display:flex; align-items:center; gap:8px; color:#fff; text-decoration:none; }
+    .badge { background:rgba(16,185,129,.15); color:var(--accent); border:1px solid rgba(16,185,129,.35); font-size:11px; padding:2px 8px; border-radius:999px; }
+    nav a { color:var(--muted); text-decoration:none; font-size:13px; margin-left:14px; }
+    nav a:hover { color:#fff; }
+    main { max-width:860px; margin:24px auto; padding:0 16px; }
+    .hero { text-align:center; margin-bottom:24px; }
+    .hero h1 { font-size:1.75rem; margin:0 0 8px; }
+    .hero p { color:var(--muted); margin:0 auto; max-width:640px; font-size:0.95rem; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px; }
+    .card h2 { margin:0 0 12px; font-size:1.05rem; color:var(--accent2); }
+    .id-box { display:flex; gap:8px; margin-bottom:12px; }
+    input[type="text"] { width:100%; background:#070b12; border:1px solid var(--border); color:#fff; padding:10px 12px; border-radius:10px; font-size:14px; }
+    button { background:var(--accent); color:#04130d; font-weight:700; border:none; padding:10px 16px; border-radius:10px; cursor:pointer; font-size:14px; white-space:nowrap; }
+    button.secondary { background:#1e293b; color:#fff; }
+    button:disabled { opacity:0.5; cursor:not-allowed; }
+    .status { font-size:13px; padding:8px 12px; border-radius:8px; background:#070b12; border:1px solid var(--border); margin-top:10px; color:var(--muted); }
+    .status.ok { border-color:rgba(16,185,129,.4); color:var(--accent); }
+    .drop { border:2px dashed #283548; border-radius:12px; padding:22px; text-align:center; cursor:pointer; margin:12px 0; }
+    .drop:hover { border-color:var(--accent); }
+    progress { width:100%; height:10px; border-radius:99px; overflow:hidden; margin-top:8px; }
+    .chat-log { height:150px; overflow-y:auto; background:#070b12; border:1px solid var(--border); border-radius:10px; padding:10px; font-size:13px; margin-bottom:10px; }
+    .msg { margin-bottom:6px; }
+    .msg b { color:var(--accent2); }
+    footer { max-width:860px; margin:40px auto 24px; padding:18px 16px 0; border-top:1px solid var(--border); text-align:center; font-size:12px; color:var(--muted); }
+    .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,.75); padding:20px; z-index:50; overflow-y:auto; }
+    .modal-box { max-width:640px; margin:40px auto; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">⚡ Agegnehu P2P Tunnel <span class="badge">ZERO-SERVER • UNLIMITED</span></a>
+    <nav>
+      <a href="#about" onclick="openDoc('about')">About</a>
+      <a href="#privacy" onclick="openDoc('privacy')">Privacy</a>
+      <a href="#disclaimer" onclick="openDoc('disclaimer')">Disclaimer</a>
+      <a href="#contact" onclick="openDoc('contact')">Contact</a>
+      <a href="https://agegnehutech.com.et" target="_blank">DevVerse OS ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Direct Device-to-Device File & Message Tunnel</h1>
+      <p>Send 10GB+ videos, project folders, or encrypted messages directly between phones and computers worldwide—no cloud uploads, no accounts, and 50% less mobile data.</p>
+    </section>
+
+    <div class="grid">
+      <div class="card">
+        <h2>1. Your Tunnel ID & Direct Link</h2>
+        <div class="id-box">
+          <input type="text" id="myId" readonly value="Generating ID..." />
+          <button class="secondary" onclick="copyInvite()">Copy Link</button>
+        </div>
+        <h2 style="margin-top:16px;">2. Connect to Partner ID</h2>
+        <div class="id-box">
+          <input type="text" id="remoteId" placeholder="Paste partner Tunnel ID..." />
+          <button onclick="connectPeer()">Connect</button>
+        </div>
+        <div id="connStatus" class="status">Initializing WebRTC peer node...</div>
+      </div>
+
+      <div class="card">
+        <h2>3. Unlimited P2P File Transfer</h2>
+        <div class="drop" onclick="document.getElementById('fileInput').click()">
+          <strong>Tap to Select Any File (No Size Limit)</strong><br/>
+          <span style="font-size:12px;color:var(--muted);">Streams directly in 64KB encrypted chunks</span>
+          <input type="file" id="fileInput" style="display:none" onchange="sendFile(this.files[0])" />
+        </div>
+        <div id="transferInfo" style="font-size:13px;color:var(--muted);">Waiting for active connection...</div>
+        <progress id="prog" value="0" max="100"></progress>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <h2>4. Direct Encrypted P2P Chat (Zero Server Logs)</h2>
+      <div id="chatLog" class="chat-log"></div>
+      <div class="id-box" style="margin:0;">
+        <input type="text" id="chatInput" placeholder="Type direct message..." onkeydown="if(event.key==='Enter')sendChat()" />
+        <button onclick="sendChat()">Send</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    © <script>document.write(new Date().getFullYear())</script> <strong>Agegnehu Tech</strong> (agegnehutech.com.et) • Independent Partner App in Agegnehu Ecosystem • Zero-Server WebRTC Architecture.
+  </footer>
+
+  <div id="docModal" class="modal" onclick="if(event.target===this)this.style.display='none'">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 id="docTitle" style="margin:0;color:var(--accent2);"></h2>
+        <button class="secondary" onclick="document.getElementById('docModal').style.display='none'">Close</button>
+      </div>
+      <div id="docBody" style="margin-top:14px;font-size:14px;color:var(--text);"></div>
+    </div>
+  </div>
+
+  <script>
+    const shortId = "ag-" + Math.random().toString(36).substring(2, 8);
+    const peer = new Peer(shortId);
+    let conn = null;
+    let incomingMeta = null;
+    let incomingBuffers = [];
+    let receivedBytes = 0;
+
+    const statusEl = document.getElementById("connStatus");
+    const chatLog = document.getElementById("chatLog");
+    const prog = document.getElementById("prog");
+    const transferInfo = document.getElementById("transferInfo");
+
+    function logMsg(sender, text) {
+      const div = document.createElement("div");
+      div.className = "msg";
+      div.innerHTML = `<b>${sender}:</b> ${text.replace(/</g, "&lt;")}`;
+      chatLog.appendChild(div);
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+
+    peer.on("open", (id) => {
+      document.getElementById("myId").value = id;
+      statusEl.textContent = "Ready! Share your link or enter a partner ID.";
+      const hashId = location.hash.replace("#", "").trim();
+      if (hashId && hashId !== id) {
+        document.getElementById("remoteId").value = hashId;
+        connectPeer();
+      }
+    });
+
+    peer.on("connection", (c) => {
+      setupConnection(c);
+    });
+
+    function connectPeer() {
+      const target = document.getElementById("remoteId").value.trim();
+      if (!target) return;
+      statusEl.textContent = "Connecting directly to " + target + "...";
+      const c = peer.connect(target, { reliable: true });
+      setupConnection(c);
+    }
+
+    function setupConnection(c) {
+      conn = c;
+      conn.on("open", () => {
+        statusEl.className = "status ok";
+        statusEl.textContent = "Connected P2P with " + conn.peer + " (Encrypted Direct Tunnel)";
+        transferInfo.textContent = "Tunnel open! Select any file to stream directly.";
+      });
+      conn.on("data", (data) => {
+        if (data && data.type === "chat") {
+          logMsg("Partner", data.text);
+        } else if (data && data.type === "file-meta") {
+          incomingMeta = data;
+          incomingBuffers = [];
+          receivedBytes = 0;
+          transferInfo.textContent = `Receiving ${data.name} (${(data.size / 1048576).toFixed(2)} MB)...`;
+  
