@@ -22,8 +22,8 @@
     "description": "Zero-server WebRTC peer-to-peer unlimited multi-file transfer, live screen/video share, QR instant connect, and PIN-protected encrypted chat."
   }
   </script>
-      <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
   
   <style>
     :root { --bg:#060a11; --card:#0d1422; --border:#1e293b; --accent:#10b981; --accent2:#38bdf8; --warn:#f59e0b; --danger:#ef4444; --text:#f1f5f9; --muted:#94a3b8; }
@@ -174,8 +174,10 @@
   </div>
 
   <script>
-    const shortId = "ag-" + Math.random().toString(36).substring(2, 8);
+        const shortId = "ag-" + Math.random().toString(36).substring(2, 8);
+    document.getElementById("myId").value = shortId;
     const peer = new Peer(shortId);
+    
     let conn = null;
     let verified = false;
     let localStream = null;
@@ -393,17 +395,22 @@
     function stopMedia() {
       if (localStream) {
         localStream.getTracks().forEach((t) => t.stop());
-        localStream = null;
-        document.getElementById("localVideo").srcObject = null;
-      }
+              document.getElementById("localVideo").srcObject = null;
     }
+  }
 
-    function copyInvite() {
-      const id = document.getElementById("myId").value;
-      const link = `${location.origin}${location.pathname}#${id}`;
-      navigator.clipboard.writeText(link);
-      statusEl.textContent = "Invite link copied! Share it or let your partner scan the QR code.";
-    }
+      function copyInvite() {
+      const link = `${location.origin}${location.pathname}#${shortId}`;
+      const inp = document.getElementById("myId");
+      inp.value = link;
+      inp.select();
+      inp.setSelectionRange(0, 99999);
+      try { navigator.clipboard.writeText(link); } catch {}
+      try { document.execCommand("copy"); } catch {}
+      statusEl.className = "status ok";
+      statusEl.textContent = "Copied! Share this link: " + link;
+      }
+    
 
     const DOCS = {
       about: ["About Agegnehu P2P Tunnel Pro", "<p><strong>Agegnehu P2P Tunnel Pro</strong> is engineered by <strong>Agegnehu Shibiru (Agegnehu Tech)</strong> to enable unlimited multi-file transfers, live screen/camera video calls, QR instant pairing, and PIN-protected encrypted chat over WebRTC with zero server storage.</p>"],
